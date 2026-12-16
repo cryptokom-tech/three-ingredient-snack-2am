@@ -16,6 +16,9 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Mirror the competition gate: 1-600 UTF-8 characters, not only whitespace.
+    if not (1 <= len(ENTRY) <= 600 and ENTRY.strip()):
+        raise SystemExit("entry fails the gate: must be 1-600 non-blank characters")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
